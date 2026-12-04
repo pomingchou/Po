@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="以考選部民國 110、111 年建築師考試原卷進行模擬練習。">
+  <title>建築師考古題｜模擬練習</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="papers.js"></script>
+  <script defer src="practice.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell bar">
+      <a href="index.html" class="brand" aria-label="建築師考古題首頁"><span class="mark" aria-hidden="true">⌑</span> 建築師考古題</a>
+      <a class="top-link" href="#sources">考選部來源</a>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="library" aria-labelledby="library-title">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">專技高考 · 建築師</p>
+          <h1 id="library-title">建築師模擬練習</h1>
+          <p>選擇年度與科目，依考選部原卷作答。選擇題交卷後可對答案，申論與繪圖科目可計時練習。</p>
+        </div>
+        <div class="blueprint" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="library-top">
+        <h2>選擇科目</h2>
+        <div id="years" class="years" role="group" aria-label="考試年度">
+          <button type="button" data-year="110" aria-pressed="true">民國 110 年</button>
+          <button type="button" data-year="111" aria-pressed="false">民國 111 年</button>
+        </div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+    <section id="workspace" aria-labelledby="paper-title" hidden>
+      <button class="back" type="button" id="back">返回科目</button>
+      <div class="paper-heading">
+        <div>
+          <p class="eyebrow" id="paper-year"></p>
+          <h1 id="paper-title" tabindex="-1"></h1>
+          <p id="paper-meta"></p>
+        </div>
+        <div class="time-panel">
+          <span id="time-label">剩餘時間</span>
+          <strong id="time" aria-labelledby="time-label"></strong>
+          <button type="button" id="start-time">開始計時</button>
+        </div>
+      </div>
+      <div class="work-grid">
+        <section class="viewer" aria-label="原始試題">
+          <div class="viewer-head">
+            <strong>考選部原卷</strong>
+            <a id="question-pdf" target="_blank" rel="noopener">開啟 PDF</a>
+          </div>
+          <div class="page-bar">
+            <button type="button" id="previous-page">上一頁</button>
+            <span id="page-number" aria-live="polite"></span>
+            <button type="button" id="next-page">下一頁</button>
+          </div>
+          <div class="sheet-scroll" id="sheet-scroll">
+            <img id="sheet" width="1380" height="1952" alt="">
+          </div>
+        </section>
+        <section class="answer-panel" aria-labelledby="answer-title">
+          <h2 id="answer-title">作答區</h2>
+          <p id="progress" aria-live="polite"></p>
+          <div id="mc">
+            <div id="question-nav" class="question-nav" role="group" aria-label="選擇題號"></div>
+            <div id="current" class="current">
+              <div class="question-heading">
+                <h3 id="question-label"></h3>
+                <button type="button" id="locate">定位原卷</button>
+              </div>
+              <div id="options" class="options" role="group" aria-labelledby="question-label"></div>
+              <p id="feedback" class="feedback" aria-live="polite"></p>
+              <div class="sequential">
+                <button type="button" id="previous-question">上一題</button>
+                <button type="button" id="next-question">下一題</button>
+              </div>
+            </div>
+          </div>
+          <div id="written" hidden>
+            <p id="written-help"></p>
+            <label for="notes">草稿筆記</label>
+            <textarea id="notes" rows="8" placeholder="在此記下作答大綱、計算過程或設計構想。"></textarea>
+          </div>
+          <div id="result" class="result" role="status" hidden></div>
+          <div class="action-row">
+            <button type="button" id="submit" class="primary">交卷</button>
+            <button type="button" id="reset">重新練習</button>
+          </div>
+          <div id="answer-links" class="answer-links" hidden></div>
+          <p id="storage-error" role="status" hidden>瀏覽器無法儲存進度，請在關閉前記下作答結果。</p>
+        </section>
+      </div>
+    </section>
+    <noscript><p>請啟用 JavaScript 以使用模擬作答功能。</p></noscript>
+    <footer id="sources">
+      <h2>考選部資料來源</h2>
+      <p><a href="https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?e=110180&amp;y=2021" target="_blank" rel="noopener">110 年考畢試題查詢</a> · <a href="https://wwwq.moex.gov.tw/exam/wFrmExamQandASearch.aspx?e=111180&amp;y=2022" target="_blank" rel="noopener">111 年考畢試題查詢</a></p>
+      <p>本網站資料，歡迎朋友連結使用。但引用時，請註明資料來源並請確保資料之完整（包括本項宣示在內），均不得任意增刪</p>
+    </footer>
+  </main>
+</body>
+</html>
